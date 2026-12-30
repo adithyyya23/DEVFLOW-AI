@@ -1,0 +1,406 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@500&display=swap");
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 82% -18%, rgba(246, 239, 216, 0.09), transparent 34rem),
+    radial-gradient(circle at 8% 100%, rgba(246, 239, 216, 0.025), transparent 30rem),
+    linear-gradient(145deg, #080808 0%, #050505 100%);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(242, 234, 214, 0.28);
+  color: white;
+}
+
+.text-amber-300 {
+  color: #f6efd8 !important;
+}
+
+.text-amber-400 {
+  color: #e8dfc5 !important;
+}
+
+.bg-amber-400 {
+  background-color: #f2ead6 !important;
+  color: #17150f !important;
+}
+
+.hover\:bg-amber-300:hover {
+  background-color: #fffaf0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 234, 214, 0.34);
+  background-clip: padding-box;
+}
+
+.df-panel {
+  background:
+    linear-gradient(145deg, rgba(246, 239, 216, 0.026), transparent 38%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 100%),
+    #151515;
+  border-color: rgba(255, 255, 255, 0.065) !important;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.025) inset,
+    0 18px 44px rgba(0, 0, 0, 0.16);
+}
+
+.df-sidebar {
+  background:
+    linear-gradient(180deg, rgba(246, 239, 216, 0.055), transparent 24rem),
+    rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(18px);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.22);
+}
+
+.brand-mark {
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 250, 240, 0.18), transparent 55%),
+    linear-gradient(145deg, rgba(242, 234, 214, 0.14), rgba(242, 234, 214, 0.04));
+  box-shadow:
+    0 10px 30px rgba(242, 234, 214, 0.055),
+    0 1px 0 rgba(255, 255, 255, 0.055) inset;
+}
+
+.df-header {
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(22px) saturate(130%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.df-upload-zone {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 234, 214, 0.06), transparent 12rem),
+    #111212;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.df-upload-zone:hover {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 234, 214, 0.09), transparent 12rem),
+    #131414;
+  transform: translateY(-1px);
+}
+
+.df-nav-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  min-height: 46px;
+  font-size: 12.5px;
+  letter-spacing: -0.006em;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.df-nav-button[data-active="true"] {
+  background:
+    linear-gradient(90deg, rgba(242, 234, 214, 0.15), rgba(242, 234, 214, 0.055));
+  border-color: rgba(242, 234, 214, 0.14);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.018) inset;
+}
+
+.df-nav-button:not([data-active="true"]):hover {
+  transform: translateX(2px);
+}
+
+.df-nav-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.df-nav-button[data-active="true"]::before {
+  background: #f2ead6;
+  box-shadow: 0 0 14px rgba(242, 234, 214, 0.48);
+}
+
+.dashboard-shell {
+  letter-spacing: -0.012em;
+  isolation: isolate;
+}
+
+.dashboard-shell::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.22) 24%, transparent 82%);
+}
+
+.dashboard-shell h1,
+.dashboard-shell h2,
+.dashboard-shell h3,
+.dashboard-shell h4 {
+  text-wrap: balance;
+}
+
+.dashboard-content {
+  width: 100%;
+  animation: devflow-page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes devflow-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-heading h2 {
+  line-height: 1.08;
+  font-size: clamp(34px, 3.2vw, 44px);
+  font-weight: 750;
+  letter-spacing: -0.052em;
+}
+
+.section-heading p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  letter-spacing: -0.008em;
+}
+
+.section-heading > div:first-child > div {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  font-weight: 800;
+}
+
+.section-heading > div:first-child p {
+  color: #89918d;
+}
+
+.metric-card {
+  min-height: 164px;
+  border-radius: 16px;
+  padding: 20px 22px !important;
+}
+
+.metric-card > div:first-child span {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.metric-card > div:nth-child(2) {
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 780;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-card > p:last-child {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #737a76;
+}
+
+.overview-grid > .df-panel {
+  min-height: 420px;
+  border-radius: 16px;
+}
+
+.overview-grid button {
+  line-height: 1.45;
+}
+
+.quick-access-panel {
+  min-width: 300px;
+}
+
+.quick-access-panel button {
+  min-height: 72px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.quick-access-panel button p:first-of-type {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+
+.quick-access-panel button p:last-of-type {
+  display: none;
+}
+
+.df-sidebar nav button {
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.014em;
+}
+
+.df-header h1 {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.028em;
+}
+
+.df-header p {
+  font-size: 10.5px;
+  letter-spacing: 0.008em;
+}
+
+.df-panel h3,
+.df-panel h4 {
+  letter-spacing: -0.025em;
+}
+
+.df-panel h3 {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.df-panel p,
+.df-panel span,
+.df-panel button {
+  text-rendering: geometricPrecision;
+}
+
+.df-panel {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.df-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.018) 48%, transparent 66%);
+  transform: translateX(-120%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.df-panel:hover::after {
+  transform: translateX(120%);
+}
+
+button,
+input,
+textarea {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 2px #080808, 0 0 0 4px rgba(242, 234, 214, 0.42);
+}
+
+.command-hero {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(246, 239, 216, 0.06), transparent 18rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.012), transparent 48%),
+    #141414;
+}
+
+.health-ring {
+  --health: 0deg;
+  background: conic-gradient(#f2ead6 var(--health), rgba(255, 255, 255, 0.055) 0);
+  box-shadow: 0 0 38px rgba(246, 239, 216, 0.055);
+}
+
+.command-hero [class*="border-white"] {
+  border-color: rgba(255, 255, 255, 0.055);
+}
+
+.command-hero h3 {
+  font-size: 15px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+}
+
+.command-hero [class*="uppercase"][class*="tracking"] {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.scan-progress {
+  animation: devflow-scan 1.25s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(242, 234, 214, 0.25);
+}
+
+@keyframes devflow-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .df-sidebar {
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.38);
+  }
+}
